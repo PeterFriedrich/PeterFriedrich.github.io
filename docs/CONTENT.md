@@ -27,7 +27,14 @@ npm run new:project "Project name"
 
 **Projects** — `title`, `description`, `year` required; `period`, `status`
 (`active` / `complete` / `archived` / `paused`), `tags`, `repo`, `url`,
-`featured`, `order`, `draft` optional.
+`featured`, `order`, `thumbnail`, `draft` optional.
+
+`thumbnail` is `{ src, alt }`: `src` is an image path relative to the entry
+(e.g. `./<slug>-thumb.png`, stored next to it), `alt` is required with it. Crop
+it to the project's main graphic, no UI chrome, landscape around 3:2, ~800 px
+wide. Astro optimises it at build. It shows on the project cards (home and
+`/projects`) only; the project page carries its own images in the body. A
+project without one gets a text-only card.
 
 `description` is required on both and is not decoration: it is the meta
 description, the listing blurb, and the RSS summary — the three places a reader

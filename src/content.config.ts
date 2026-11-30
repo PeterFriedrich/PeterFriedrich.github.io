@@ -21,7 +21,7 @@ const blog = defineCollection({
 
 const projects = defineCollection({
   loader: glob({ base: './src/content/projects', pattern: '**/*.{md,mdx}' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     description: z.string(),
     // Sort key for the projects index. A range ("2021–2022") is fine as a
@@ -35,6 +35,11 @@ const projects = defineCollection({
     // Featured projects appear on the home page, in `order` then `year` order.
     featured: z.boolean().default(false),
     order: z.number().default(100),
+    // A crop of the project's main graphic, shown on the project cards (home
+    // page and /projects). Path is relative to the entry; alt is required with it.
+    thumbnail: z
+      .object({ src: image(), alt: z.string().min(1) })
+      .optional(),
     draft: z.boolean().default(false),
   }),
 });

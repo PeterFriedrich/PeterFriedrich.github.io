@@ -103,3 +103,23 @@ test('every built page has a canonical url and a description', { skip: built ? f
     assert.match(html, /<meta name="description" content="[^"]+"/, `${where}: empty or missing description`);
   }
 });
+
+test('a project with a thumbnail shows it, with alt text, on its listing cards', { skip: built ? false : 'run `npm run build` first' }, () => {
+  const dir = join(CONTENT, 'projects');
+  const withThumb = readdirSync(dir)
+    .filter((f) => /\.mdx?$/.test(f))
+    .map((f) => ({ slug: f.replace(/\.mdx?$/, ''), fm: readFileSync(join(dir, f), 'utf8').split('---')[1] ?? '' }))
+    .filter(({ fm }) => /^thumbnail:/m.test(fm) && !/^draft:\s*true\s*$/m.test(fm));
+  for (const { slug, fm } of withThumb) {
+    const pages = ['projects/index.html'];
+    if (/^featured:\s*true\s*$/m.test(fm)) pages.push('index.html');
+    for (const page of pages) {
+      const html = readFileSync(join(DIST, page), 'utf8');
+      const card = new RegExp(`<a href="/projects/${slug}" class="entry-thumb"[^>]*>\\s*<img ([^>]*)>`).exec(html);
+      assert.ok(card, `dist/${page}: no thumbnail image for ${slug}`);
+      assert.match(card[1], /\balt="[^"]+"/, `dist/${page}: ${slug} thumbnail has empty alt`);
+      assert.match(card[1], /\bwidth="\d+"/, `dist/${page}: ${slug} thumbnail has no width`);
+      assert.match(card[1], /\bheight="\d+"/, `dist/${page}: ${slug} thumbnail has no height`);
+    }
+  }
+});
