@@ -15,6 +15,8 @@ An interactive 3D map of municipal property-tax revenue per acre for every
 neighbourhood in Edmonton, built entirely from the City's open data.
 [Open the live map](https://peterfriedrich.github.io/edmonton-tax-viz/).
 
+![3D map of Edmonton titled "Edmonton: City Taxes per Acre". Each neighbourhood is a raised block, coloured from purple to pale yellow and taller where city tax per acre is higher; the tallest, brightest blocks cluster near the centre. Surrounding municipalities such as St. Albert and Sherwood Park are labelled, and the Money lens is selected.](./edmonton-tax-viz.png)
+
 ## What it does
 
 Published studies have costed suburban growth in Edmonton: one found costs
