@@ -9,6 +9,9 @@ repo: "https://github.com/PeterFriedrich/edmonton-tax-viz"
 url: "https://peterfriedrich.github.io/edmonton-tax-viz/"
 featured: true
 order: 10
+thumbnail:
+  src: "./edmonton-tax-viz-thumb.png"
+  alt: "Close-up of the 3D map: Edmonton's neighbourhoods as raised blocks coloured from purple to pale yellow, the tallest and brightest clustered near the centre."
 ---
 
 An interactive 3D map of municipal property-tax revenue per acre for every

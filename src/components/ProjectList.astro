@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 
 interface Props {
@@ -13,7 +14,18 @@ const { projects } = Astro.props;
 ) : (
   <ul class="entry-list">
     {projects.map((project) => (
-      <li>
+      <li class:list={{ 'entry--thumb': project.data.thumbnail }}>
+        {project.data.thumbnail && (
+          <a href={`/projects/${project.id}`} class="entry-thumb" tabindex="-1" aria-hidden="true">
+            <Image
+              src={project.data.thumbnail.src}
+              alt={project.data.thumbnail.alt}
+              widths={[240, 480, 720]}
+              sizes="(max-width: 34rem) 100vw, 240px"
+            />
+          </a>
+        )}
+        <div class="entry-body">
         <p class="entry-title">
           <a href={`/projects/${project.id}`}>{project.data.title}</a>
         </p>
@@ -29,6 +41,7 @@ const { projects } = Astro.props;
             {project.data.tags.map((tag) => <li>{tag}</li>)}
           </ul>
         )}
+        </div>
       </li>
     ))}
   </ul>
