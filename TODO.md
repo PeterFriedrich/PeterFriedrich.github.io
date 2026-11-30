@@ -12,6 +12,7 @@ the symptom before acting on it.
 
 ### Waiting on the owner
 
+- [ ] **Owner runs:** `Settings → Pages → Build and deployment: make sure Source is "GitHub Actions" (or turn off the branch build)` — GitHub's own Jekyll "pages build and deployment" run still fires on every push to main and has failed on every one since 2026-09-21, so the repo shows a red X even though `deploy.yml` publishes fine. If that Jekyll build ever succeeded it would publish the raw repo over the site. Do NOT add `.nojekyll` as a fix: under a branch source it would make that build succeed · confirm: the next push to main shows no "pages build and deployment" run · medium · since 2026-11-30
 - [ ] **Owner runs:** `Create one Google Drive folder for portfolio writing and share it as Viewer with the server's service account (its email is client_email in ~/.config/server-ops/gdocs-sa.json)` — unblocks the Google Docs content pipeline below · confirm: `gdocs.py` can list the folder · low, no deadline · since 2026-10-14
 
 ### Content
