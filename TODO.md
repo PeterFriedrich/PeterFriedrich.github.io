@@ -14,16 +14,6 @@ the symptom before acting on it.
 
 - [ ] **Owner runs:** `Create one Google Drive folder for portfolio writing and share it as Viewer with the server's service account (its email is client_email in ~/.config/server-ops/gdocs-sa.json)` — unblocks the Google Docs content pipeline below · confirm: `gdocs.py` can list the folder · low, no deadline · since 2026-10-14
 
-### Deploy (first deploy landed 2026-09-21)
-
-- [ ] **The live site is currently EMPTY** — this is now a fact, not a risk.
-      PR #9 merged and deployed while both seeded entries were `draft: true`,
-      so `https://peterfriedrich.github.io/` shows "No projects written up yet"
-      and "Nothing published yet" where the v1 site used to list five projects.
-      Closing this means publishing at least one real project entry (see
-      "Content" below) or deliberately deciding the empty state is fine while
-      the content gets written.
-
 ### Content
 
 - [ ] **Google Docs as the content source of truth** (owner decision
@@ -40,9 +30,9 @@ the symptom before acting on it.
       cancer webapp. ⚠️ Several link to Google Drive and Omdena pages from
       2021 — **verify each still resolves**; link rot is the likely finding.
 - [ ] **Add entries for the recent work** that post-dates v1:
-      `edmonton-tax-viz`, `alberta-regional-viz`, `noise-complaint-map`,
-      `cc-data-project-template`. These are the strongest portfolio pieces and
-      none of them are on the site.
+      `alberta-regional-viz`, `noise-complaint-map`,
+      `cc-data-project-template`. These are the strongest portfolio pieces.
+      (`edmonton-tax-viz` is done, 2026-11-30.)
 - [ ] **Rewrite `src/pages/about.astro` in your own voice** — the current text
       is stitched from the v1 About section and is deliberately thin.
 - [ ] **Write the first real post, or delete `how-this-site-works.md`** — it is
@@ -73,6 +63,8 @@ the symptom before acting on it.
 ## Done
 
 Closed items moved out of `## Open work` live in **`docs/TODO_archive.md`** — one line each below, reasoning there.
+
+- [x] **The live site is currently EMPTY** — CLOSED 2026-11-30 · `docs/TODO_archive.md`
 
 - [x] **Rename the repo to `PeterFriedrich.github.io`** — DONE 2026-09-21 · `docs/TODO_archive.md`
 - [x] **Set Pages source to "GitHub Actions"** · `docs/TODO_archive.md`

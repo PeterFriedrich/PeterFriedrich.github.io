@@ -8,6 +8,16 @@ Items are verbatim as they were closed, newest-moved first in the order they app
 
 ---
 
+- [x] **The live site is currently EMPTY** — CLOSED 2026-11-30: `edmonton-tax-viz` published as the first project entry.
+      Original note: — this is now a fact, not a risk.
+      PR #9 merged and deployed while both seeded entries were `draft: true`,
+      so `https://peterfriedrich.github.io/` shows "No projects written up yet"
+      and "Nothing published yet" where the v1 site used to list five projects.
+      Closing this means publishing at least one real project entry (see
+      "Content" below) or deliberately deciding the empty state is fine while
+      the content gets written.
+
+
 - [x] **Rename the repo to `PeterFriedrich.github.io`** — DONE 2026-09-21.
       The repo is `PeterFriedrich/PeterFriedrich.github.io` and
       `curl -sI https://peterfriedrich.github.io/` returns `HTTP/2 200`. `site`
