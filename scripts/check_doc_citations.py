@@ -127,7 +127,12 @@ def scan_paths(root: Path) -> list[Path]:
     return sorted(
         p for p in paths
         if p.name not in EXCLUDE_NAMES
-        and not any(part in p.as_posix() for part in EXCLUDE_PARTS)
+        # Whole path components of the RELATIVE path. A plain substring test on
+        # the absolute path matched ".git" inside "PeterFriedrich.github.io" and
+        # excluded every file, so the guard scanned nothing; it also dropped
+        # ".github/" for the same reason.
+        and not any(f"/{part.strip('/')}/" in f"/{p.relative_to(root).as_posix()}/"
+                    for part in EXCLUDE_PARTS)
     )
 
 
