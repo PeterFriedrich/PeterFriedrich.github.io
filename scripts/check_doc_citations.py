@@ -82,6 +82,11 @@ EXCLUDE_PARTS = (
     # kept for. NOTE this excludes them from SCANNING only: project_docs() still
     # lists them, so OUR citations TO such a file resolve.
     "docs/external",
+    # Case studies of other projects (docs/SIBLINGS.md §3). Their citations point
+    # into the SOURCE project's repo -- `[README.md §What This Is]` is that repo's
+    # README -- so resolving them against this repo would fail or, worse, pass
+    # against the wrong file. portfolio checks them against the source repo.
+    "docs/case-studies",
 )
 EXCLUDE_NAMES = ("TODO_archive.md", "AUDIT_LEDGER.md", "CODEMAP.md")
 
