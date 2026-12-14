@@ -22,8 +22,8 @@ shipped to the reader, no webfonts, no analytics, no CMS. Content is markdown in
 - `docs/DECISIONS.md` — append-only index of locked decisions: one row + a
   pointer to where the reasoning lives. **Add a row whenever a decision locks.**
   Check it before re-opening anything that feels "already settled".
-- `docs/SIBLINGS.md` — where facts about the owner's other projects come from
-  (their own `docs/CASE_STUDY.md`), when to read it, and the change message.
+- `docs/SIBLINGS.md` — case studies of the owner's other projects: kept here in
+  `docs/case-studies/`, drafted by each project, every fact cited to its repo.
   **Read before writing up another project.**
 - `docs/DEPLOY.md` — how the site reaches the internet, and **every piece of
   state that is not in this repo** (Pages settings, repo name, DNS). Read before

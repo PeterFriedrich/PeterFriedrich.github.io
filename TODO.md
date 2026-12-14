@@ -35,7 +35,7 @@ the symptom before acting on it.
       `cc-data-project-template`. These are the strongest portfolio pieces.
       (`edmonton-tax-viz` is done, 2026-11-30.)
 - [ ] **Edmonton tax viz release post** — waits on `edmonton-tax-viz`
-      writing its `docs/CASE_STUDY.md` (pilot of `docs/SIBLINGS.md`).
+      sending its case study for `docs/case-studies/` (pilot of `docs/SIBLINGS.md`).
 - [ ] **Rewrite `src/pages/about.astro` in your own voice** — the current text
       is stitched from the v1 About section and is deliberately thin.
 - [ ] **Write the first real post, or delete `how-this-site-works.md`** — it is
