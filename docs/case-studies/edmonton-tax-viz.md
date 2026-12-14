@@ -5,7 +5,7 @@ Status: not yet presentable
 Last reviewed: 2026-12-14 at ecdf95a
 
 ## Summary
-An interactive 3D map of where Edmonton's municipal property-tax revenue comes from, per acre of land, by neighbourhood and in 50 m grid cells, built entirely from open data. [README.md §What This Is]
+An interactive 3D map of where Edmonton's municipal property-tax revenue comes from, per acre of land, by neighbourhood and in 50 m grid cells, built from open data and published rates. [README.md §What This Is] [README.md §Methodology]
 It is for residents and anyone following Edmonton's debate over development costs and suburban growth; it maps the revenue half of that question and does not rule on whether a neighbourhood pays its way. [README.md §What This Is] [README.md §Why Now]
 Alongside the map it publishes reproducible reports on defects found in the City's own open data. [README.md §Status]
 
@@ -20,8 +20,9 @@ Alongside the map it publishes reproducible reports on defects found in the City
 
 ## Stack
 - Python 3.12 batch pipeline: pandas, geopandas, shapely, pyogrio, pyproj, numpy, scipy; tests in pytest. [docs/STACK.md §2]
-- Front end: a single static HTML page with deck.gl and MapLibre, no framework and no build step. [docs/STACK.md §1]
-- Data: City of Edmonton Open Data (Socrata), chiefly the property assessment roll (~440,000 records), plus neighbourhood boundaries, zoning, road centrelines, fire-rescue events, building permits and lot sizes; published mill rates and utility tariffs. [README.md §Methodology]
+- Front end: a single static HTML page with deck.gl and MapLibre, no framework; its only build step is a script that splits the page into the public and specialist builds. [docs/STACK.md §1] [docs/STACK.md §3]
+- Data: City of Edmonton Open Data (Socrata), chiefly the property assessment roll (~440,000 records), plus neighbourhood boundaries, zoning, road centrelines, fire-rescue events and lot sizes; published mill rates and utility tariffs. [README.md §Methodology]
+- Data: City of Edmonton building permits (`24uj-dj8v`) for the Development lens. [data/DATA.md §10. Building Permits]
 - Hosting: GitHub Pages; a weekly GitHub Actions workflow regenerates the data from open data and redeploys. No server, database or API of its own. [docs/STACK.md §1] [README.md §Status]
 - No GIS desktop software. [README.md §Methodology]
 
