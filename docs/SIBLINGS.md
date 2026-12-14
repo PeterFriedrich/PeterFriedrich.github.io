@@ -38,7 +38,7 @@ beyond what the owner states directly.
 
 | Project | Case study | Opted in | Pages here that use it |
 |---|---|---|---|
-| `edmonton-tax-viz` (pilot) | `docs/case-studies/edmonton-tax-viz.md` | 2026-12-14 (first version; not yet presentable) | `src/content/projects/edmonton-tax-viz.md`; release post to come |
+| `edmonton-tax-viz` (pilot) | `docs/case-studies/edmonton-tax-viz.md` | 2026-12-14 (presentable, owner-confirmed 2026-12-14) | `src/content/projects/edmonton-tax-viz.md`; release post to come |
 
 `portfolio` adds a row when a project opts in.
 

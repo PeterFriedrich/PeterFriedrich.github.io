@@ -1,7 +1,7 @@
 # Case study: Edmonton Revenue Per Acre
 
 Source repo: https://github.com/PeterFriedrich/edmonton-tax-viz
-Status: not yet presentable
+Status: presentable
 Last reviewed: 2026-12-14 at ecdf95a
 
 ## Summary
