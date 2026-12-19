@@ -34,8 +34,9 @@ the symptom before acting on it.
       `alberta-regional-viz`, `noise-complaint-map`,
       `cc-data-project-template`. These are the strongest portfolio pieces.
       (`edmonton-tax-viz` is done, 2026-11-30.)
-- [ ] **Edmonton tax viz release post** — waits on `edmonton-tax-viz`
-      sending its case study for `docs/case-studies/` (pilot of `docs/SIBLINGS.md`).
+- [ ] **Edmonton tax viz release post** — the case study is on main
+      (`docs/case-studies/edmonton-tax-viz.md`). Waits on the owner: what the
+      post is for, and sign-off on its two-sentence core (handoff 2026-12-18 §2).
 - [ ] **Rewrite `src/pages/about.astro` in your own voice** — the current text
       is stitched from the v1 About section and is deliberately thin.
 - [ ] **Write the first real post, or delete `how-this-site-works.md`** — it is
