@@ -2,7 +2,7 @@
 
 Source repo: https://github.com/PeterFriedrich/edmonton-tax-viz
 Status: presentable
-Last reviewed: 2026-12-14 at ecdf95a
+Last reviewed: 2026-12-23 at b4a962f
 
 ## Summary
 An interactive 3D map of where Edmonton's municipal property-tax revenue comes from, per acre of land, by neighbourhood and in 50 m grid cells, built from open data and published rates. [README.md §What This Is] [README.md §Methodology]
@@ -13,7 +13,7 @@ Alongside the map it publishes reproducible reports on defects found in the City
 - A public interactive map with four lenses: Money (tax revenue or assessed value per acre), Development (new dwelling units and permits per acre, with a per-year history for each neighbourhood), Services (the road network and its modelled cost) and Ratio (revenue per road metre). [README.md §Status]
 - A choice of denominator: ground acres (neighbourhood boundary area) or parcel/lot acres (the Urban3-style view). [README.md §Methodology]
 - A grid view at 100 m or 50 m cells, the resolution at which single high-value parcels stop being averaged into their neighbours. [README.md §Status] [docs/DECISIONS.md, row 2026-09-01]
-- Assessment-over-time history per neighbourhood (2012–2023 and 2026; 2024 and 2025 are omitted because the published slices are incomplete). [docs/SPEC_temporal.md §0]
+- Assessment-over-time history per neighbourhood (2012–2023 and 2026; 2024 and 2025 are omitted because the published slices are incomplete). [docs/SPEC_temporal.md §0.2] [docs/DECISIONS.md, row 2026-08-27]
 - A set of standalone data-quality reports, each recomputing its figures at run time and asserting its own invariants. [README.md §Status] [docs/EVIDENCE_NOTEBOOKS.md]
 - A methods notebook, re-executed every week, defining every metric, denominator and model. [README.md §Technical Docs]
 - A full/specialist build with extra controls, for visitors coming from the repo. [README.md §Status]
@@ -29,8 +29,10 @@ Alongside the map it publishes reproducible reports on defects found in the City
 ## Results
 - Citywide municipal levy reconciled to $2.78B in both grid resolutions against the pipeline total, as of 2026-09-01. [docs/DECISIONS.md, row 2026-09-01]
 - A register of defects in the City's published data, each with its evidence and whether the publisher has been told: nine issues logged as of 2026-11-13 (one was this project's own, since fixed). [docs/DATA_ISSUES.md §Status at a glance]
-- Four data-quality reports published on the site, as of 2026-12-14. [README.md §Status]
-- Examples: the current roll is published under the wrong coverage year; 2,448 accounts are missing from the 2024 historical slice. [README.md §Status] [docs/DATA_ISSUES.md §1] [docs/DATA_ISSUES.md §3]
+- Five data-quality reports published on the site, as of 2026-12-23. [web/notebooks/index.html] [README.md §Status]
+- Examples: the current roll is published under the wrong coverage year; 2,448 accounts are missing from the 2025 historical slice, nearly all of them from the 2024 slice too. [README.md §Status] [docs/DATA_ISSUES.md §1] [docs/FINDINGS_upstream_defect_claims.md F2]
+- Consequence, since fixed: a project check trusted the wrong coverage year, so the map billed the 2026 roll at 2025 tax rates and understated the modelled citywide levy by about $69.5M (2.5%). Fixed 2026-08-25; the weekly refresh now checks the roll's year against Edmonton's filings with the Province. [docs/DATA_ISSUES.md §1] [PR #238] [PR #241] [PR #243]
+- Consequence, since fixed: the project's own archive saved the 2026 roll under the label 2025. The entry was deleted 2026-08-27, and the assessment history has no 2025 because no complete copy of that year's roll is held. [docs/DATA_ISSUES.md §2] [PR #256]
 
 ## Dates
 - Started: 2026-03-21 (first commit). [commit dd24026]
@@ -55,3 +57,5 @@ Alongside the map it publishes reproducible reports on defects found in the City
 - Don't claim the project shows which neighbourhoods pay their way, or that it reproduces the published lifecycle-cost studies. [README.md §What This Is]
 - Don't describe the Uses or Lab views, or the Infill and Industrial controls, as part of the public map; they sit in the full build or are experimental. [README.md §Status] [web/index.html, the `#views` buttons]
 - Figures in Results change with each weekly refresh; restate them only with their as-of date. [README.md §Status]
+- Don't say the City's current assessment roll has wrong values because of the coverage-year defect; the rows are sound and only the label is wrong. [web/notebooks/index.html]
+- Don't present the $69.5M as money the City lost or failed to collect; it was an error in this project's modelled levy. [docs/DATA_ISSUES.md §1]
