@@ -35,8 +35,12 @@ the symptom before acting on it.
       `cc-data-project-template`. These are the strongest portfolio pieces.
       (`edmonton-tax-viz` is done, 2026-11-30.)
 - [ ] **Edmonton tax viz release post** — the case study is on main
-      (`docs/case-studies/edmonton-tax-viz.md`). Waits on the owner: what the
-      post is for, and sign-off on its two-sentence core (handoff 2026-12-18 §2).
+      (`docs/case-studies/edmonton-tax-viz.md`). A general placeholder is
+      drafted at `src/content/blog/edmonton-revenue-per-acre.md`
+      (`draft: true`). The final summary comes out of a review with the owner
+      and `edmonton-tax-viz` of what went wrong on the engineering and human
+      sides; don't publish the placeholder as the post. Also the owner's call:
+      whether the City gets the defect reports first.
 - [ ] **Rewrite `src/pages/about.astro` in your own voice** — the current text
       is stitched from the v1 About section and is deliberately thin.
 - [ ] **Write the first real post, or delete `how-this-site-works.md`** — it is
