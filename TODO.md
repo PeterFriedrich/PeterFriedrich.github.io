@@ -17,6 +17,10 @@ the symptom before acting on it.
 
 ### Content
 
+- [ ] **Next portfolio project: `edmonton-open-data-landscape`** (owner,
+      2026-12-24). It feeds a case study first (`docs/SIBLINGS.md` §4), then a
+      project entry. As of 2026-12-24 its README is still the template's, and
+      it has no GitHub Pages site for the entry to link to.
 - [ ] **Google Docs as the content source of truth** (owner decision
       2026-10-03). Blocked on owner: a Drive folder shared with the server's
       service account, a private content-repo name, and approval of a daily
